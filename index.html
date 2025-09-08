@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Macrine — User Manual (Feminine Business Theme)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Readex+Pro:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== THEME ========== */
+    :root{
+      /* palette — baby pink & charcoal black */
+      --charcoal: #1f1f22;
+      --ink: #2a2a2f;
+      --muted: #6e6e77;
+
+      --pink-50: #fff7fb;
+      --pink-100:#ffe9f3;
+      --pink-150:#ffdbe9;
+      --pink-200:#ffc8dc; /* baby pink */
+      --pink-300:#ffb3cf;
+      --rose-200:#f7a9c4;
+
+      --card:#ffffff;
+      --ring:#ffc8dc;
+
+      --radius-2: 14px;
+      --radius-3: 22px;
+
+      --shadow-lg: 0 18px 50px rgba(31,31,34,.08), 0 6px 18px rgba(31,31,34,.06);
+      --shadow-md: 0 10px 26px rgba(31,31,34,.08), 0 4px 12px rgba(31,31,34,.06);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:"Readex Pro", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight:300;
+      background:
+        radial-gradient(1200px 700px at -10% -20%, var(--pink-100), transparent 60%),
+        radial-gradient(1200px 700px at 110% -10%, var(--pink-50), transparent 60%),
+        linear-gradient(180deg, #fff, var(--pink-50) 40%, #fff 100%);
+    }
+
+    a{ color:#d64587; text-decoration:none; }
+    :focus-visible{ outline:3px solid var(--ring); outline-offset:2px; border-radius:10px; }
+
+    /* ========== HEADER (Slide-like bar) ========== */
+    header{
+      position:sticky; top:0; z-index:10;
+      background: linear-gradient(180deg, #fff, #fff8fb);
+      border-bottom:1px solid #f1e7ee;
+      backdrop-filter: blur(6px);
+    }
+    .bar{
+      max-width:1180px; margin:0 auto;
+      padding: .9rem clamp(1rem,3vw,2rem);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:1rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.8rem;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: linear-gradient(135deg, var(--pink-300), var(--pink-200));
+      box-shadow: 0 6px 18px rgba(255, 155, 197,.35);
+      display:grid; place-items:center; color:#fff; font-family:"Lato",sans-serif; font-weight:700;
+    }
+    .brand h1{
+      margin:0; color:var(--charcoal);
+      font-family:"Lato",sans-serif; font-weight:700;
+      letter-spacing:.3px; font-size:clamp(1.05rem,2.2vw,1.25rem);
+    }
+    .pill{
+      padding:.5rem .8rem; border-radius:999px;
+      background: #fff; border:1px solid #f2dbe6; color:#c34786;
+      font-family:"Lato",sans-serif; font-size:.8rem; font-weight:700;
+    }
+
+    /* ========== HERO (like a cover slide) ========== */
+    .hero{
+      max-width:1180px; margin:2rem auto 2.5rem;
+      padding: clamp(1rem, 2vw, 1.5rem);
+    }
+    .hero-card{
+      position:relative; overflow:hidden;
+      border-radius: var(--radius-3);
+      background:
+        linear-gradient(125deg, #fff, #fff 20%, rgba(255,255,255,.85) 20% 100%),
+        linear-gradient(125deg, var(--pink-200), var(--pink-150));
+      box-shadow: var(--shadow-lg);
+      min-height: 240px;
+      display:grid; grid-template-columns: 1.1fr .9fr;
+    }
+    @media (max-width: 900px){ .hero-card{ grid-template-columns: 1fr; } }
+    .hero-left{
+      padding: clamp(1.2rem, 3vw, 2rem) clamp(1.2rem, 3vw, 2.2rem);
+      display:flex; flex-direction:column; justify-content:center; gap:1rem;
+    }
+    .hero h2{
+      margin:0;
+      font-family:"Lato",sans-serif; font-weight:700;
+      font-size: clamp(1.4rem, 3.2vw, 2rem); color:var(--charcoal);
+    }
+    .hero p{
+      margin:0;
+      line-height:1.7;
+      max-width: 60ch;
+    }
+    .badges{ display:flex; flex-wrap:wrap; gap:.6rem; }
+    .badge{
+      background:#fff; border:1px solid #f1d9e5;
+      padding:.45rem .7rem; border-radius:12px; font-size:.85rem; box-shadow: var(--shadow-md);
+    }
+    .hero-right{
+      position:relative;
+      display:grid; place-items:center;
+      padding: clamp(1rem, 2.5vw, 2rem);
+    }
+    .shape{
+      position:absolute; inset:auto -10% -15% auto;
+      width: 60%; height: 140%;
+      background: linear-gradient(160deg, #ffd3e5, #ffc4dc 60%, #ffafcf);
+      border-radius: 48px; transform: rotate(18deg);
+      box-shadow: 0 35px 80px rgba(255, 160, 200,.35);
+    }
+    .panel{
+      position:relative; z-index:1;
+      background:#fff; border:1px solid #f1dbe6; border-radius:20px;
+      box-shadow: var(--shadow-md);
+      padding: 1rem 1.1rem; width:min(440px, 90%); 
+    }
+    .panel h3{
+      margin:.2rem 0 .6rem 0;
+      font-family:"Lato",sans-serif; font-weight:700; color:var(--charcoal);
+      font-size:1.05rem;
+    }
+    .panel p{ margin:.35rem 0; font-size:.98rem; }
+    .mini-stats{ display:grid; grid-template-columns: repeat(3,1fr); gap:.5rem; margin-top:.6rem; }
+    .mini{
+      background: linear-gradient(180deg, #fff, #fff0f6);
+      border:1px solid #f3dce8; border-radius:12px; padding:.6rem .7rem; text-align:center;
+      font-family:"Lato",sans-serif;
+    }
+    .mini b{ display:block; color:#c23980; font-size:1rem; }
+    .mini span{ color:#7a6d75; font-size:.8rem; }
+
+    /* ========== LAYOUT ========== */
+    main{
+      max-width:1180px; margin:0 auto 4rem;
+      padding: 0 clamp(1rem,3vw,2rem);
+      display:grid; grid-template-columns: 290px 1fr; gap: clamp(1rem,3vw,2rem);
+    }
+    @media (max-width: 980px){ main{ grid-template-columns: 1fr; } }
+
+    /* TOC (slide thumbnails vibe) */
+    .toc{
+      position:sticky; top:90px; align-self:start;
+      background:#fff; border:1px solid #f0e3ea; border-radius:18px; padding:1rem;
+      box-shadow: var(--shadow-md);
+    }
+    .toc h4{
+      margin:.1rem 0 .7rem; font-family:"Lato",sans-serif; font-weight:700; color:var(--charcoal);
+      font-size:1rem;
+    }
+    .toc ul{ list-style:none; margin:0; padding:0; display:grid; gap:.55rem; }
+    .toc a{
+      display:grid; grid-template-columns: 30px 1fr; align-items:center; gap:.6rem;
+      padding:.55rem .6rem; border-radius:12px; border:1px solid #f3e1ea; background:#fff;
+      color:var(--ink);
+      transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .toc a:hover{ transform:translateY(-1px); border-color:var(--pink-200); box-shadow:0 8px 20px rgba(255,170,200,.18); }
+    .chip{
+      width:30px; height:30px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(180deg, var(--pink-300), var(--pink-200));
+      color:#fff; font-family:"Lato",sans-serif; font-weight:700; box-shadow: inset 0 -2px 0 rgba(0,0,0,.06);
+    }
+
+    /* SECTION CARDS (slide panels) */
+    section{
+      position:relative; overflow:hidden;
+      border-radius: var(--radius-3);
+      background: #fff;
+      border:1px solid #f0e2ea;
+      box-shadow: var(--shadow-lg);
+      padding: clamp(1.1rem, 2.8vw, 2rem);
+    }
+    section::before{
+      content:""; position:absolute; inset:0 0 auto 0; height:8px;
+      background: linear-gradient(90deg, var(--pink-300), var(--pink-200));
+    }
+
+    h2{
+      margin:0 0 .8rem 0;
+      font-family:"Lato",sans-serif; font-weight:700; color:var(--charcoal);
+      font-size: clamp(1.2rem, 2.3vw, 1.6rem);
+      letter-spacing:.2px;
+    }
+    p{ margin:.6rem 0; line-height:1.75; }
+    .muted{ color:var(--muted); }
+
+    ul{ margin:.6rem 0 1rem; padding-left:1.1rem; display:grid; gap:.35rem; }
+    li{ line-height:1.65; }
+
+    /* Dropcap to match theme */
+    .dropcap:first-letter{
+      float:left; margin:.05rem .5rem .2rem 0;
+      font: 700 3.2rem/1 "Lato", sans-serif; color:var(--charcoal);
+      padding:.15rem .4rem .2rem;
+      border-radius:12px;
+      background: linear-gradient(180deg, var(--pink-200), var(--pink-100));
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,.06);
+    }
+
+    /* subtle divider */
+    .rule{ height:1px; background:#f3e6ed; margin:1rem 0; }
+
+    /* Print tweaks */
+    @media print{
+      header,.toc,.hero{ display:none; }
+      body{ background:#fff; }
+      section{ box-shadow:none; border-color:#ddd; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <div class="logo">MJ</div>
+        <h1>Macrine — User Manual</h1>
+      </div>
+      <span class="pill">SEO. Content. Support</span>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="hero-card">
+      <div class="hero-left">
+        <h2>Macrine Jangu · User Manual</h2>
+        <p>
+          Hi! Welcome to my user manual.
+          Honestly, I’m just a strategist who’s equally at home 
+          breaking down a messy system as I am chasing sunsets on a random 
+          coastline. I love solving problems almost as much as I love planning 
+          my next trip, and if there’s a mountain trail or a quiet beach 
+          involved, even better. I’m curious, definitely 
+          ambitious, and happiest when I’m building something meaningful while 
+          sneaking in a bit of nature and adventure along the way. 
+        </p>
+        <div class="badges">
+          <span class="badge">INTJ-A</span>
+          <span class="badge">Strategy-First</span>
+          <span class="badge">Async-Friendly</span>
+          <span class="badge">High Standards</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="shape" aria-hidden="true"></div>
+        <div class="panel">
+          <h3>Quick Highlights</h3>
+          <div class="mini-stats">
+            <div class="mini"><b>9</b><span>Sections</span></div>
+            <div class="mini"><b>24h</b><span>Deep-work buffer</span></div>
+            <div class="mini"><b>100%</b><span>Fun</span></div>
+          </div>
+          <p class="muted" style="margin-top:.6rem;">Scroll or jump via the sidebar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Main ===== -->
+  <main>
+    <!-- TOC -->
+    <aside class="toc" aria-label="Table of contents">
+      <h4>Quick jump</h4>
+      <ul>
+        <li><a href="#s1"><span class="chip">1</span> Meet Me: The Strategist in Heels</a></li>
+        <li><a href="#s2"><span class="chip">2</span> How I Work Best</a></li>
+        <li><a href="#s3"><span class="chip">3</span> My Ideal Work Rhythm</a></li>
+        <li><a href="#s4"><span class="chip">4</span> Communicating With Me</a></li>
+        <li><a href="#s5"><span class="chip">5</span> What I Bring to the Table</a></li>
+        <li><a href="#s6"><span class="chip">6</span> Good to Know (INTJ-Mode)</a></li>
+        <li><a href="#s7"><span class="chip">7</span> Support & Celebrate Me</a></li>
+        <li><a href="#s8"><span class="chip">8</span> Stress Signals</a></li>
+        <li><a href="#s9"><span class="chip">9</span> My Working Agreements</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content Sections (ALL COPY INCLUDED, UNEDITED) -->
+    <div>
+
+      <section id="s1">
+        <h2>1. Meet Me: The Strategist in Heels</h2>
+        <p class="dropcap">Hi, I’m Macrine — INTJ-A, multi-passionate marketer, a novice techie, a structured thinker, relentless achiever, and deep-feeler-in-denial. I lead with strategy, intellect, and fire, and I’m most alive when I’m solving complex problems, building something purposeful, or breaking down an inefficient system and putting it back together better.</p>
+        <p>I’m also a walking paradox: introverted but assertive, strategic but imaginative, independent but intensely loyal. If there’s a goal, I’m sprinting toward it. If there’s a system, I’m optimizing it. If there’s a person, I’m reading them like a book. If there’s a trophy? I probably already have my victory speech rehearsed.</p>
+      </section>
+
+      <section id="s2">
+        <h2>2. How I Work Best</h2>
+        <p>Let me flow and I’ll surprise you. Box me in, and I’ll spend half my energy trying to escape.</p>
+        <p>Autonomy is my oxygen. I thrive when I’m given the what and trusted with the how.</p>
+        <p>Thinking time is working time. Don’t mistake my silence for slowness — I’m busy running 12 mental simulations.</p>
+        <p>I’ll always chase excellence. But don’t confuse that with perfectionism. I love iteration — but smart, meaningful iteration.</p>
+      </section>
+
+      <section id="s3">
+        <h2>3. My Ideal Work Rhythm</h2>
+        <p>I’m most productive when my calendar respects my brainwaves:</p>
+        <ul>
+          <li>Morning = focus time. My strategic brain is online and firing.</li>
+          <li>Afternoons = collaboration, meetings, client drama.</li>
+          <li>Evenings = unexpected bursts of creative brilliance.</li>
+        </ul>
+        <p>Please give me at least 24 hours for deep work before expecting polished outputs (unless I say otherwise).</p>
+        <p>I thrive in async-first setups. Meetings are cool — if they have a clear purpose. Otherwise… a Loom will do.</p>
+      </section>
+
+      <section id="s4">
+        <h2>4. Communicating With Me</h2>
+        <p>Clarity is love. Context is power. Emojis are welcome.</p>
+        <p>Preferred tools: Slack &gt; Trello &gt; Notion &gt; Email (email is for receipts, not discussions)</p>
+        <p>Tone: Direct, thoughtful, kind, layered. I ask a lot of questions — not because I doubt you, but because I’m trying to build something bulletproof.</p>
+        <p>Urgency protocol: Use the “⚠️” emoji or just say “Need ASAP.” I’ll always honor clarity over passive-aggressive panic.</p>
+      </section>
+
+      <section id="s5">
+        <h2>5. What I Bring to the Table (Other Than Vibes)</h2>
+        <p>My CliftonStrengths + INTJ brain = a rare combo.</p>
+        <p>Strategic + Ideation + Intellection → I see 5 paths forward before most people notice a fork in the road.</p>
+        <p>Achiever + Competition + Significance → I bring elite standards to everything I touch.</p>
+        <p>Individualization + Relator → I don’t do surface. I read people deeply and create tailored, trust-based collaborations.</p>
+        <p>Learner + Arranger → I adapt fast, learn obsessively, and organize chaos into clarity.</p>
+        <p>I’m your go-to for:</p>
+        <ul>
+          <li>Strategy design</li>
+          <li>Mental models for messy problems</li>
+          <li>High standards, high impact execution</li>
+        </ul>
+      </section>
+
+      <section id="s6">
+        <h2>6. Good to Know (a.k.a. Beware the INTJ-Mode)</h2>
+        <p>Pet Peeves: Vagueness, micromanagement, performative work, meetings that could’ve been a slack update.</p>
+        <p>Working on: Delegating more. Saying yes to help. Not trying to outwork the universe.</p>
+        <p>Energy Vampires: Emotional dumping during work hours. Chaos without direction. Shiny object syndrome.</p>
+        <p>Misunderstood As: Cold, aloof, bossy — I’m actually just thinking deeply and moving with intention.</p>
+      </section>
+
+      <section id="s7">
+        <h2>7. How to Support and Celebrate Me</h2>
+        <p>Recognize mastery, not just output. I care deeply about the quality and originality of my work.</p>
+        <p>Private praise &gt; Public praise (though both are welcome). Bonus points if it’s specific.</p>
+        <p>Support me by being efficient. Respect my time, come prepared, and let’s get to the real work.</p>
+      </section>
+
+      <section id="s8">
+        <h2>8. Stress Signals: How You’ll Know I’m Running on Empty</h2>
+        <ul>
+          <li>I get unusually quiet or snappy (aka, the INTJ freeze).</li>
+          <li>I start over-functioning — doing everything myself, including yours.</li>
+          <li>I detach or cancel “non-essential” interactions (like lunch… or joy).</li>
+        </ul>
+        <p>Best response? Give me space + offer practical help like, “Can I take this off your plate?” or “What would make this easier for you right now?”</p>
+      </section>
+
+      <section id="s9">
+        <h2>9. My Working Agreements</h2>
+        <p>You can always count on me to:</p>
+        <ul>
+          <li>Think several steps ahead</li>
+          <li>Speak truthfully, with care</li>
+          <li>Take ownership and follow through</li>
+          <li>Never bring mediocre work to the table</li>
+        </ul>
+
+        <p>I expect others to:</p>
+        <ul>
+          <li>Be clear, honest, and respectful</li>
+          <li>Take initiative — or ask when stuck</li>
+          <li>Protect deep work time like it’s sacred</li>
+          <li>Play to their strengths and own their craft</li>
+        </ul>
+
+        <p>Want to get the best out of me? Give me real problems to solve, space to think, people I can trust, and something worth building.</p>
+        <p>And if you ever wonder what drives me?<br>
+        Two things: Impact and integrity.<br>
+        (Also — a splash of aesthetic chaos. Life’s too short for boring slides.)</p>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>
